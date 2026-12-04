@@ -1,5 +1,8 @@
 title = "Title of the Book"
 subtitle = "One line under the title on the landing page"
+authors = ["First Author", "Second Author"]   # optional: shown on the title pages and used for "How to cite"
+year = 2026
+url = "https://example.github.io/my-book/"   # the citation link; defaults to the GitHub repository
 repo = "owner/repository"        # used for notebook and source links
 branch = "main"
 index = "chapters/index.md"      # landing-page text
