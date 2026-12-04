@@ -1,6 +1,6 @@
 ---
 name: beautiful-diagrams
-description: Create publication-grade mathematical and geometric diagrams in Keenan Crane's visual style, computed from real 3D geometry with a strict stroke hierarchy, pastel matte shading, soft shadows and haloed labels. Includes figkit.py, a matplotlib kit that implements the rules and renders animations (GIF for the web, filmstrip for print) from one function. Use when drawing any geometric, mathematical, robotics or technical figure, or a data plot that must match such figures.
+description: Create publication-grade mathematical and geometric diagrams in Keenan Crane's visual style, computed from real 3D geometry with a strict stroke hierarchy, pastel matte shading, soft shadows and haloed labels. Includes figkit.py, a matplotlib kit that implements the rules and renders animations (2x MP4 video for the web, filmstrip for print) from one function. Use when drawing any geometric, mathematical, robotics or technical figure, or a data plot that must match such figures.
 ---
 
 # Beautiful Diagrams (Keenan Crane & SIGGRAPH Style)
@@ -113,7 +113,7 @@ What the kit provides:
 
 ## 6. Animation: one function, two assets
 
-When the idea is a motion (a rotation carried out, a field being combed, a trajectory converging, an optimizer iterating), draw it as motion. `figkit.animate` turns one `make_frame(t)` function into a looping GIF for the web and a filmstrip of key frames for print and for readers who turn motion off.
+When the idea is a motion (a rotation carried out, a field being combed, a trajectory converging, an optimizer iterating), draw it as motion. `figkit.animate` turns one `make_frame(t)` function into a looping MP4 video for the web (rendered at twice its display width, for high-density screens; needs ffmpeg) and a filmstrip of key frames for print and for readers who turn motion off.
 
 ```python
 from figkit import Scene, animate, ease, phase
@@ -126,11 +126,11 @@ def frame(t):                                   # t runs from 0 to 1
     s.text2d(0.0, -1.44, "comb it flat: two cowlicks")   # say what is happening now
     return s                                    # do not save or close it
 
-animate(frame, "figures/ch02-comb.gif", "figures/ch02-comb-strip.png",
+animate(frame, "figures/ch02-comb.mp4", "figures/ch02-comb-strip.png",
         n=96, fps=14, stills=(0.16, 0.45, 0.8, 1.0), strip_cols=2)
 ```
 
-In the book: `![Caption.](figures/ch02-comb-strip.png){#fig2-comb anim="figures/ch02-comb.gif"}`. The page shows the GIF on screen and the strip in print.
+In the book: `![Caption.](figures/ch02-comb-strip.png){#fig2-comb anim="figures/ch02-comb.mp4"}`. The page loops the video, muted, on screen and the strip in print.
 
 An animation has to earn the reader's attention:
 
@@ -140,10 +140,10 @@ An animation has to earn the reader's attention:
 - **Computed, not staged.** Drive it from the same simulation or geometry that the text verifies. If a marker shows a zero of a field, find the zero numerically in each frame.
 - **Same visual language as the stills.** Same palette, strokes and fonts. Hidden things hollow or dashed.
 - **Small.** 600 to 760 px wide, 70 to 100 frames, under about 2.5 MB. The kit builds one palette for the whole loop and reserves entries for the accent colours, which a plain median cut would wash out.
-- **Opaque moving strokes.** Pass `alpha=1.0` on anything that moves. A translucent stroke dithers into speckle under a GIF palette.
+- **Opaque moving strokes.** Pass `alpha=1.0` on anything that moves. A translucent stroke smears under video compression.
 - **Pick still times deliberately.** Avoid instants where a plane or a body is edge-on.
 - **Let the animation correct you.** Drawing the computed motion often contradicts the sketch in your head: a path that goes the other way round, a quantity that never reaches zero. Change the figure and the text, not the simulation.
-- **Check it.** Look at the filmstrip and at two or three frames pulled from the GIF. Colour and label problems show up there.
+- **Check it.** Look at the filmstrip and at two or three frames pulled from the video. Color and label problems show up there.
 
 ## 7. Clean Inline SVG Pattern (Web Textbooks)
 

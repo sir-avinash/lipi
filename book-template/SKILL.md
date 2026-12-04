@@ -88,7 +88,9 @@ See [](#thm2-name) and equation [](#eq2-name). ^[A sidenote.]
 - An empty link `[](#label)` becomes "Theorem 2.3", "(2.4)", "Figure 2.1", "Section 2.2", "Table 2.1" or "Chapter 2", and points to the right file.
 - Only labelled equations are numbered.
 - Tables are numbered by wrapping them in `::: {.table #tbl2-name}`.
-- An animated figure names the still for print and the GIF for the screen: `![Caption.](figures/x-strip.png){#fig2-x anim="figures/x.gif"}`. Readers who prefer reduced motion get the still.
+- An animated figure names the still for print and the video for the screen: `![Caption.](figures/x-strip.png){#fig2-x anim="figures/x.mp4"}`. Readers who prefer reduced motion get the still.
+- The single-page edition and the PDF open with a contents page. With `pypdf` installed, the build fills in page numbers in a second PDF pass, and the PDF carries bookmarks.
+- `kit/github/pages.yml` builds the site and the PDF in CI and deploys them to GitHub Pages, so the PDF need not be committed. Copy it to `.github/workflows/` and set Settings, Pages, Source to GitHub Actions.
 - A chapter may carry a verified quotation: `epigraph:` and `epigraph_source:` in front matter.
 - Remarks and warnings can be referenced too: `[the pitfall](#warn2-name)`.
 - A chapter entry in `book.toml` whose `num` is a string (`"A"`) is an appendix.
